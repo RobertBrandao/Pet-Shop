@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Pet é NOIS">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet é NOIS</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Cabeçalho -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">🐾 Pet é NOIS</div>
+            <ul class="nav-links">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#produtos">Produtos</a></li>
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="#contato">Contato</a></li>
+<li><a href="agendamento.html" target="_parent">Agendar</a></li>
+                <li><a href="cadastro_animais.html" target="_parent">Cadastro</a></li>
+            </ul>
+            <div class="menu-toggle" id="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Seção Início -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Cuidamos do seu melhor amigo com amor</h1>
+            <p>Banho, tosa, produtos e muito mais para o seu pet</p>
+            <a href="#contato" class="btn-primary">Agendar Agora</a>
+        </div>
+    </section>
+
+    <!-- Seção Sobre -->
+    <section id="sobre" class="about">
+        <h2>Quem Somos?</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>Somos apaixonados por animais e oferecemos os melhores serviços para o seu pet.</p>
+                <p>Nossa equipe é qualificada e comprometida com o bem-estar animal.</p>
+                <p>Ambiente seguro, climatizado e preparado para receber seu melhor amigo.</p>
+                <p>Utilizamos produtos de qualidade, dermatologicamente testados.</p>
+            </div>
+            <div class="about-image">
+                <img src="image/banner.png" alt="Equipe PetShop">
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Produtos -->
+    <section id="produtos" class="products">
+        <h2>Nossos Produtos</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="image/raçao.png" alt="Ração Premium" onerror="this.style.background='#ddd'">
+                <h3>Ração Premium</h3>
+                <p class="price">R$ 89,90</p>
+                <button class="btn-buy" onclick="comprarProduto('Ração Premium')">Comprar</button>
+            </div>
+            <div class="product-card">
+                <img src="image/brinquedos.png" alt="Brinquedo Pet" onerror="this.style.background='#ddd'">
+                <h3>Brinquedo Pet</h3>
+                <p class="price">R$ 29,90</p>
+                <button class="btn-buy" onclick="comprarProduto('Brinquedo Pet')">Comprar</button>
+            </div>
+            <div class="product-card">
+                <img src="image/coleira.png" alt="Coleira" onerror="this.style.background='#ddd'">
+                <h3>Coleira</h3>
+                <p class="price">R$ 45,00</p>
+                <button class="btn-buy" onclick="comprarProduto('Coleira')">Comprar</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Serviços -->
+    <section id="servicos" class="services">
+        <h2>Nossos Serviços</h2>
+        <div class="service-grid">
+            <div class="service-card">
+                <div class="service-icon">🛁</div>
+                <h3>Banho & Tosa</h3>
+                <p>De R$ 50,00</p>
+                <button class="btn-agendar" onclick="agendarServico('Banho & Tosa')">Agendar</button>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🩺</div>
+                <h3>Veterinária</h3>
+                <p>De R$ 100,00</p>
+                <button class="btn-agendar" onclick="agendarServico('Veterinária')">Agendar</button>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🏨</div>
+                <h3>Hotelzinho</h3>
+                <p>De R$ 80,00/dia</p>
+                <button class="btn-agendar" onclick="agendarServico('Hotelzinho')">Agendar</button>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">💉</div>
+                <h3>Vacinação</h3>
+                <p>Consulte valores</p>
+                <button class="btn-agendar" onclick="agendarServico('Vacinação')">Agendar</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Depoimentos -->
+    <section class="testimonials">
+        <h2>O que dizem nossos clientes</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <p>"Excelente atendimento! Meu cachorro adora vir aqui."</p>
+                <span>🐕 Maria - Dona do Rex</span>
+            </div>
+            <div class="testimonial-card">
+                <p>"Produtos de qualidade e preço justo. Recomendo!"</p>
+                <span>🐱 João - Dono do Mimi</span>
+            </div>
+            <div class="testimonial-card">
+                <p>"A equipe é super atenciosa com os pets."</p>
+                <span>🐰 Ana - Dona da Coelha</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção FAQ -->
+    <section class="faq">
+        <h2>Dúvidas Frequentes</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <button class="faq-question">Vocês aceitam cartão? 📱</button>
+                <div class="faq-answer">
+                    <p>Sim! Aceitamos cartões de crédito, débito, PIX e dinheiro.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Qual a idade mínima para banho? 🐶</button>
+                <div class="faq-answer">
+                    <p>A partir de 3 meses de idade, com todas as vacinas em dia.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Vocês têm rações sem grãos? 🍖</button>
+                <div class="faq-answer">
+                    <p>Sim! Temos várias opções de rações premium e sem grãos.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Como funciona a hospedagem? 🏨</button>
+                <div class="faq-answer">
+                    <p>Oferecemos hospedagem diária com acompanhamento, alimentação e muito carinho para seu pet.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Contato -->
+    <section id="contato" class="contact">
+        <h2>Fale Conosco</h2>
+        <div class="contact-content">
+            <div class="contact-info">
+                <p>📍 Rua dos Pets, 123 - Centro</p>
+                <p>📞 (31) 4002-8922</p>
+                <p>✉️ contato@petenois.com</p>
+                <p>⏰ Seg-Sex: 8h-19h | Sáb: 8h-17h</p>
+            </div>
+            <form class="contact-form" id="contactForm">
+                <input type="text" placeholder="Seu Nome" required>
+                <input type="email" placeholder="Seu E-mail" required>
+                <input type="tel" placeholder="Seu Telefone" required>
+                <textarea placeholder="Sua Mensagem" rows="4" required></textarea>
+                <button type="submit" class="btn-submit">Enviar Mensagem</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Seção Horários (Mantida do original) -->
+    <section>
+        <h2>Horário de Funcionamento</h2>
+        <table class="tabela-horario">
+            <tr>
+                <th>Dia da Semana</th>
+                <th>Horário de Atendimento</th>
+                <th>Observações</th>
+            </tr>
+            <tr>
+                <td>Segunda a Sexta</td>
+                <td>08:00 às 18:00</td>
+                <td>Atendimento normal</td>
+            </tr>
+            <tr>
+                <td>Sábado</td>
+                <td>08:00 às 14:00</td>
+                <td>Horário reduzido</td>
+            </tr>
+            <tr>
+                <td>Domingo</td>
+                <td>Fechado</td>
+                <td>Apenas emergências</td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- Rodapé -->
+    <footer>
+        <p>&copy; 2026 Pet é NOIS - Todos os direitos reservados</p>
+        <div class="social-links">
+            <a href="#">Instagram</a>
+            <a href="#">Facebook</a>
+            <a href="https://wa.me/+5531940028922">WhatsApp</a>
+        </div>
+    </footer>
+
+    <!-- Botão WhatsApp Flutuante -->
+    <a href="https://wa.me/+5531940028922" class="whatsapp-float" target="_blank">
+        💬
+    </a>
+
+    <script src="/js/script.js"></script>
+</body>
+</html>
+

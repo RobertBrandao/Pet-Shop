@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Pet é NOIS">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/script.js"></script>
+    <title>Agendamento de Serviços - Pet é NOISl</title>
+</head>
+<body>
+
+    <h2>AGENDAMENTO DE SERVIÇOS</h2>
+
+    <ul class="menu">
+        <li><a href="conteudo.html" target="principal">PÁGINA INICIAL</a></li>
+        <li><a href="cadastro_animais.html" target="principal">CADASTRO DE PET</a></li>
+    </ul>
+
+    <fieldset>
+        <legend><strong>AGENDAR SERVIÇO PARA SEU PET</strong></legend>
+
+        <form onsubmit="agendarServicoPet(); return false;">
+
+            <label><strong>Nome do Pet:</strong></label><br>
+            <input type="text" id="nomePet" style="width: 98%; padding: 10px;" required><br><br>
+
+            <label><strong>Nome do Tutor:</strong></label><br>
+            <input type="text" id="nomeTutor" style="width: 98%; padding: 10px;" required><br><br>
+
+            <label><strong>Telefone:</strong></label><br>
+            <input type="tel" id="telefone" style="width: 98%; padding: 10px;" placeholder="(11) 99999-9999" required><br><br>
+
+            <label><strong>E-mail:</strong></label><br>
+            <input type="email" id="email" style="width: 98%; padding: 10px;" required><br><br>
+
+            <label><strong>Serviços Desejados:</strong></label><br>
+            <input type="checkbox" class="serv" value="Banho"> Banho
+            <input type="checkbox" class="serv" value="Tosa"> Tosa
+            <input type="checkbox" class="serv" value="Consulta Veterinária"> Consulta Veterinária
+            <input type="checkbox" class="serv" value="Vacinação"> Vacinação
+            <input type="checkbox" class="serv" value="Hospedagem"> Hospedagem
+            <input type="checkbox" class="serv" value="Adestramento"> Adestramento
+            <br><br>
+
+            <label><strong>Data do Agendamento:</strong></label><br>
+            <input type="date" id="dataAgendamento" style="width: 98%; padding: 10px;" required><br><br>
+
+            <label><strong>Horário Preferencial:</strong></label><br>
+            <select id="horario" style="width: 98%; padding: 10px;">
+                <option value="manhã">Manhã (08:00 - 12:00)</option>
+                <option value="tarde">Tarde (12:00 - 18:00)</option>
+                <option value="qualquer">Qualquer horário</option>
+            </select>
+            <br><br>
+
+            <label><strong>Observações:</strong></label><br>
+            <textarea id="observacoes" rows="4" style="width: 98%; padding: 10px;" placeholder="Informações adicionais sobre seu pet..."></textarea>
+            <br><br>
+
+            <input type="submit" value="CONFIRMAR AGENDAMENTO" style="padding: 15px 30px; cursor: pointer; background: #4CAF50; color: white; border: none; border-radius: 5px; font-size: 16px;">
+        </form>
+    </fieldset>
+
+    <div id="resultado" style="margin-top: 20px; min-height: 50px;"></div>
+
+    <footer id="rodape">
+        <p>© 2026 - Pet é NOIS</p>
+    </footer>
+
+    <script>
+        function agendarServicoPet() {
+            // Pegar dados do formulário
+            let nomePet = document.getElementById("nomePet").value;
+            let nomeTutor = document.getElementById("nomeTutor").value;
+            let telefone = document.getElementById("telefone").value;
+            let email = document.getElementById("email").value;
+            let dataAgendamento = document.getElementById("dataAgendamento").value;
+            let horario = document.getElementById("horario").value;
+            let observacoes = document.getElementById("observacoes").value;
+
+            // Pegar serviços selecionados
+            let servicosSelecionados = document.querySelectorAll(".serv:checked");
+            let listaServicos = "";
+
+            for (let cont = 0; cont < servicosSelecionados.length; cont++) {
+                let nomeServico = servicosSelecionados[cont].value;
+                listaServicos += nomeServico + ", ";
+            }
+
+            // Remover última vírgula
+            if (listaServicos.length > 0) {
+                listaServicos = listaServicos.substring(0, listaServicos.length - 2);
+            }
+
+            // Salvar no localStorage
+            localStorage.setItem("nomePet", nomePet);
+            localStorage.setItem("nomeTutor", nomeTutor);
+            localStorage.setItem("telefone", telefone);
+            localStorage.setItem("email", email);
+            localStorage.setItem("servicosAgendamento", listaServicos);
+            localStorage.setItem("dataAgendamento", dataAgendamento);
+            localStorage.setItem("horario", horario);
+            localStorage.setItem("observacoes", observacoes);
+
+            // Redirecionar para comprovante
+            window.location.href = "comprovante_agendamento.html";
+        }
+    </script>
+
+</body>
+</html>
+

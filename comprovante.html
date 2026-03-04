@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Pet é NOIS">    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">     
+    <link rel="stylesheet" href="css/styles.css">
+
+    <title>Comprovante do Pet</title>
+</head>
+
+<body>
+    <div id="resultado"></div>
+
+    <script>
+        // ============================================================
+        // 1. RECUPERANDO DADOS DO localStorage
+        // ============================================================
+        // localStorage é uma "memória do navegador".
+        // Ele guarda informações mesmo após atualizar a página.
+        //
+        // getItem("chave") → busca um valor salvo anteriormente.
+        //
+        // O operador || funciona como um "plano B":
+        // Se não existir valor (null), mostra um texto padrão.
+
+        let nomePet = localStorage.getItem("nomePet") || "Não informado";
+        // Recupera o nome do pet
+
+        let especiePet = localStorage.getItem("especiePet") || "Não informado";
+        // Recupera a espécie do pet
+
+        let sexoPet = localStorage.getItem("sexoPet") || "Não informado";
+        // Recupera o sexo do pet
+
+        let racaPet = localStorage.getItem("racaPet") || "Não informada";
+        // Recupera a raça do pet
+
+        let idadePet = localStorage.getItem("idadePet") || "Não informada";
+        // Recupera a idade do pet
+
+        let pesoPet = localStorage.getItem("pesoPet") || "Não informado";
+        // Recupera o peso do pet
+
+        let observacoesPet = localStorage.getItem("observacoesPet") || "Nenhuma";
+        // Recupera as observações do pet
+
+        let areaResultado = document.getElementById("resultado");
+        // Aqui estamos "pegando" a DIV onde o conteúdo será exibido
+
+        areaResultado.innerHTML = `
+            
+            <!-- Caixa principal do comprovante -->
+            <div class="comprovante">
+
+                <!-- Título do comprovante -->
+                <h3 class="titulo-comprovante">
+                    DADOS DO PET CADASTRADO
+                </h3>
+
+                <!-- Linha separadora -->
+                <hr>
+
+                <!-- Exibição dos dados recuperados -->
+                <p><strong>Nome:</strong> ${nomePet}</p>
+                <p><strong>Espécie:</strong> ${especiePet}</p>
+                <p><strong>Sexo:</strong> ${sexoPet}</p>
+                <p><strong>Raça:</strong> ${racaPet}</p>
+                <p><strong>Idade:</strong> ${idadePet} anos</p>
+                <p><strong>Peso:</strong> ${pesoPet} kg</p>
+                <p><strong>Observações:</strong> ${observacoesPet}</p>
+
+                <!-- 
+                    Botão de impressão
+                    window.print() abre a tela de impressão do navegador
+                -->
+                <button onclick="window.print()" class="botao-imprimir">
+                    Imprimir Comprovante
+                </button>
+
+            </div>
+        `;
+
+    </script>
+
+</body>
+</html>

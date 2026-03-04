@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+            <meta charset="UTF-8">
+	        <meta name="author" content="Pet é NOIS">    
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">    
+			   
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/script.js"></script>
+
+</head>
+<body>
+
+    <h2>CADASTRO DE ANIMAIS</h2>
+
+    <ul class="menu">
+        <li><a href="conteudo.html" target="principal">PÁGINA INICIAL</a></li>
+        <li><a href="cadastro_animais.html" target="principal">CADASTRO DE ANIMAIS</a></li>
+    </ul>
+
+    <fieldset>
+        <legend><strong>DADOS DO PET</strong></legend>
+
+        <form onsubmit="cadastrarPet(); return false;">
+
+            <label><strong>Nome do Animal:</strong></label><br>
+            <input type="text" id="nome" style="width: 98%; padding: 10px;" required><br><br>
+
+            <label><strong>Espécie:</strong></label><br>
+            <select id="especie">
+                <option>Cachorro</option>
+                <option>Gato</option>
+                <option>Pássaro</option>
+                <option>Coelho</option>
+                <option>Hamster</option>
+                <option>Tartaruga</option>
+                <option>Peixe</option>
+                <option>Porquinho-da-Índia</option>
+                <option>Outro</option>
+            </select><br><br>
+
+            <label><strong>Sexo:</strong></label><br>
+            <input type="radio" name="sexo" value="Macho"> Macho
+            <input type="radio" name="sexo" value="Fêmea"> Fêmea<br><br>
+
+            <label><strong>Raça:</strong></label><br>
+            <input type="text" id="raca" style="width: 98%; padding: 10px;" placeholder="Ex: Shih Tzu, SRD, etc."><br><br>
+
+            <label><strong>Idade (anos):</strong></label><br>
+            <input type="number" id="idade" style="width: 98%; padding: 10px;" min="0" step="0.1"><br><br>
+
+            <label><strong>Peso (kg):</strong></label><br>
+            <input type="number" id="peso" style="width: 98%; padding: 10px;" min="0" step="0.1"><br><br>
+
+            <label><strong>Observações:</strong></label><br>
+            <textarea id="observacoes" style="width: 98%; padding: 10px;" rows="3" placeholder="Alergias, problemas de saúde, comportamento, etc."></textarea><br><br>
+
+            <input type="submit" value="CADASTRAR PET" style="padding: 10px 20px; cursor: pointer;">
+        </form>
+    </fieldset>
+
+    <div id="resultado" style="margin-top: 20px; min-height: 50px;"></div>
+	
+<!-- Rodapé da página -->
+  <footer id="rodape">
+    <!-- Texto de direitos autorais -->
+    <p>© 2026 - Portal Pet é NOIS | Desenvolvido para Apresentação Educacional</p>
+  </footer>	
+
+</body>
+</html>

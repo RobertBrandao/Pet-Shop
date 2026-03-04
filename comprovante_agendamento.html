@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Pet é NOIS">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/styles.css">
+    <title>Comprovante de Agendamento - Pet é NOIS</title>
+</head>
+<body>
+
+    <h2>COMPROVANTE DE AGENDAMENTO</h2>
+
+    <ul class="menu">
+        <li><a href="conteudo.html" target="principal">PÁGINA INICIAL</a></li>
+        <li><a href="agendamento.html" target="principal">NOVO AGENDAMENTO</a></li>
+    </ul>
+
+    <div id="resultado"></div>
+
+    <footer id="rodape">
+        <p>© 2026 - Pet é NOIS</p>
+    </footer>
+
+    <script>
+        // Recuperar dados do localStorage
+        let nomePet = localStorage.getItem("nomePet") || "Não informado";
+        let nomeTutor = localStorage.getItem("nomeTutor") || "Não informado";
+        let telefone = localStorage.getItem("telefone") || "Não informado";
+        let email = localStorage.getItem("email") || "Não informado";
+        let servicos = localStorage.getItem("servicosAgendamento") || "Nenhum";
+        let dataAgendamento = localStorage.getItem("dataAgendamento") || "Não informada";
+        let horario = localStorage.getItem("horario") || "Não informado";
+        let observacoes = localStorage.getItem("observacoes") || "Nenhuma";
+
+        // Formatar data
+        let dataFormatada = "";
+        if (dataAgendamento !== "Não informada") {
+            let partes = dataAgendamento.split("-");
+            dataFormatada = partes[2] + "/" + partes[1] + "/" + partes[0];
+        }
+
+        // Formatar horário
+        let horarioFormatado = "";
+        if (horario === "manhã") {
+            horarioFormatado = "Manhã (08:00 - 12:00)";
+        } else if (horario === "tarde") {
+            horarioFormatado = "Tarde (12:00 - 18:00)";
+        } else {
+            horarioFormatado = "Qualquer horário";
+        }
+
+        // Exibir comprovante
+        let areaResultado = document.getElementById("resultado");
+        areaResultado.innerHTML = `
+            <div class="comprovante" style="max-width: 700px;">
+                <h3 class="titulo-comprovante">📅 COMPROVANTE DE AGENDAMENTO</h3>
+                <hr style="margin: 15px 0;">
+                
+                <p><strong>🐾 Pet:</strong> ${nomePet}</p>
+                <p><strong>👤 Tutor:</strong> ${nomeTutor}</p>
+                <p><strong>📞 Telefone:</strong> ${telefone}</p>
+                <p><strong>✉️ E-mail:</strong> ${email}</p>
+                <hr style="margin: 15px 0;">
+                <p><strong>🛁 Serviços:</strong> ${servicos}</p>
+                <p><strong>📆 Data:</strong> ${dataFormatada}</p>
+                <p><strong>⏰ Horário:</strong> ${horarioFormatado}</p>
+                <p><strong>📝 Observações:</strong> ${observacoes}</p>
+                <hr style="margin: 15px 0;">
+                
+                <p style="text-align: center; color: #4CAF50; font-weight: bold;">
+                    ✅ Agendamento confirmado com sucesso!
+                </p>
+                <p style="text-align: center; font-size: 14px;">
+                    Em breve entraremos em contato para confirmar o agendamento.
+                </p>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <button onclick="window.print()" class="botao-imprimir">
+                        🖨️ Imprimir Comprovante
+                    </button>
+                    <a href="conteudo.html" class="btn-primary" style="display: inline-block; margin-left: 10px;">
+                        Voltar ao Início
+                    </a>
+                </div>
+            </div>
+        `;
+    </script>
+
+</body>
+</html>
+
